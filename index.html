@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ISWM Environmental Health Investigator</title>
+    <link href="https://googleapis.com" rel="stylesheet">
     <style>
         :root {
             --primary: #0f766e;
@@ -67,7 +68,6 @@
             font-size: 0.9rem;
         }
 
-        /* Dashboard Metrics */
         .metrics-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -104,7 +104,6 @@
             transition: width 0.4s ease, background-color 0.4s ease;
         }
 
-        /* Main Content */
         .content {
             padding: 24px;
             flex-grow: 1;
@@ -139,7 +138,7 @@
             padding: 14px 16px;
             border-radius: 0 8px 8px 0;
             margin-bottom: 20px;
-            font-size: 0.92rem;
+            font-size: 0.95rem;
         }
 
         .env-data-box strong {
@@ -152,6 +151,7 @@
             margin: 0;
             padding-left: 20px;
             color: #475569;
+            line-height: 1.5;
         }
 
         .choices-list {
@@ -172,7 +172,7 @@
             color: var(--text);
         }
 
-        .choice-btn:hover {
+        .choice-btn:hover:not(:disabled) {
             border-color: var(--primary);
             background: #f0fdfa;
             transform: translateY(-2px);
@@ -189,7 +189,6 @@
             color: var(--muted);
         }
 
-        /* Feedback Modal / Panel */
         .feedback-panel {
             display: none;
             background: #f8fafc;
@@ -262,7 +261,6 @@
         <div class="stage-badge" id="stage-indicator">สถานการณ์ที่ 1 / 6</div>
     </header>
 
-    <!-- 4 มิติตัวชี้วัดทางอนามัยสิ่งแวดล้อม -->
     <div class="metrics-grid">
         <div class="metric-card">
             <div class="metric-header">
@@ -302,23 +300,20 @@
         </div>
     </div>
 
-    <div class="content" id="game-area">
-        <!-- เนื้อหาเกมจะถูกสร้างด้วย JavaScript -->
-    </div>
+    <div class="content" id="game-area"></div>
 </div>
 
 <script>
-    // สถานะเริ่มต้น (เต็ม 100 หากค่าใดเหลือ 0 จะเกิดวิกฤตทันที)
     let state = {
         budget: 100,
-        vector: 60, // ยิ่งสูงยิ่งปลอดภัยจากแมลงวัน/หนู/ยุง
-        env: 60,    // ยิ่งสูงยิ่งปลอดมลพิษน้ำชะขยะ/อากาศ
-        trust: 60   // ยิ่งสูงชาวบ้านยิ่งให้ความร่วมมือ
+        vector: 60,
+        env: 60,
+        trust: 60
     };
 
     let currentStage = 0;
+    let currentShuffledChoices = [];
 
-    // ฐานข้อมูลสถานการณ์เชิงวิชาการอนามัยสิ่งแวดล้อม (ISWM)
     const scenarios = [
         {
             phase: "ต้นทาง (Source) - ตลาดสดเทศบาล",
@@ -333,8 +328,10 @@
                 {
                     text: "บังคับใช้กฎหมายปรับแผงค้าที่ไม่แยกขยะทันที และสั่งปิดตลาดล้างใหญ่ 3 วัน",
                     hint: "มาตรการเด็ดขาดทางกฎหมาย ตัดวงจรพาหะรวดเร็ว",
-                    effects: { budget: -5, vector: +25, env: +15, trust: -30 },
+                    effects: { budget: -5, vector: 25, env: 15, trust: -30 },
                     analysis: "การปิดล้างตลาดและใช้ยาแรงช่วยลดค่า Fly Grill Index และตัดวงจรโรคอุจจาระร่วงได้ทันที แต่การขาดกระบวนการมีส่วนร่วมทำให้พ่อค้าแม่ค้าต่อต้านอย่างรุนแรง ส่งผลให้ความร่วมมือในระยะยาวลดลงมาก"
                 },
                 {
                     text: "จัดตั้งจุดคัดแยกขยะเปียก บ่อดักไขมัน และทำข้อตกลงร่วมกับชมรมผู้ค้าเพื่อทำปุ๋ยหมัก/ก๊าซชีวภาพ",
+                    hint: "เน้นการมีส่วนร่วมและจัดการตามหลักสุขาภิบาลอาหาร",
+                    effects: { budget: -20, vector: 15, env: 20, trust: 20 },
