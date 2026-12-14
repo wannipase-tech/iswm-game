@@ -20,7 +20,7 @@
 
         * {
             box-sizing: border-box;
-            font-family: 'Sarabun', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Sarabun', sans-serif;
         }
 
         body {
@@ -141,8 +141,8 @@
             font-size: 0.95rem;
         }
 
-        .env-data-box strong {
-            display: block;
+        .env-data-title {
+            font-weight: bold;
             margin-bottom: 6px;
             color: var(--primary-dark);
         }
@@ -151,7 +151,7 @@
             margin: 0;
             padding-left: 20px;
             color: #475569;
-            line-height: 1.5;
+            line-height: 1.6;
         }
 
         .choices-list {
@@ -170,6 +170,7 @@
             transition: all 0.2s ease;
             font-size: 1rem;
             color: var(--text);
+            width: 100%;
         }
 
         .choice-btn:hover:not(:disabled) {
@@ -187,21 +188,15 @@
         .choice-hint {
             font-size: 0.85rem;
             color: var(--muted);
+            display: block;
         }
 
         .feedback-panel {
-            display: none;
             background: #f8fafc;
             border: 1px solid #cbd5e1;
             border-radius: 12px;
             padding: 20px;
             margin-top: 20px;
-            animation: fadeIn 0.3s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
         }
 
         .impact-badges {
@@ -232,7 +227,6 @@
             font-weight: bold;
             cursor: pointer;
             margin-top: 12px;
-            transition: background 0.2s;
         }
 
         .btn-primary:hover {
@@ -304,17 +298,16 @@
 </div>
 
 <script>
-    let state = {
+    var state = {
         budget: 100,
         vector: 60,
         env: 60,
         trust: 60
     };
 
-    let currentStage = 0;
-    let currentShuffledChoices = [];
+    var currentStage = 0;
 
-    const scenarios = [
+    var scenarios = [
         {
             phase: "ต้นทาง (Source) - ตลาดสดเทศบาล",
             title: "วิกฤตขยะอินทรีย์และค่าดัชนีแมลงวันพุ่งสูงในตลาดสด",
@@ -335,3 +328,7 @@
                     text: "จัดตั้งจุดคัดแยกขยะเปียก บ่อดักไขมัน และทำข้อตกลงร่วมกับชมรมผู้ค้าเพื่อทำปุ๋ยหมัก/ก๊าซชีวภาพ",
                     hint: "เน้นการมีส่วนร่วมและจัดการตามหลักสุขาภิบาลอาหาร",
                     effects: { budget: -20, vector: 15, env: 20, trust: 20 },
+                    analysis: "การแยกขยะอินทรีย์ออกจากขยะทั่วไปตั้งแต่ต้นทางช่วยลดแหล่งอาหารของแมลงวันและหนูได้อย่างยั่งยืน แม้ต้องใช้งบประมาณลงทุนโครงสร้างพื้นฐานเริ่มต้นและใช้เวลาทำความเข้าใจกับผู้ค้า"
+                },
+                {
+                    text: "เพิ่มรอบรถเก็บขยะเป็นวันละ 2 รอบ และพ่นสารเคมีกำจัดแมลงวันรอบตลาดทุกวัน",
